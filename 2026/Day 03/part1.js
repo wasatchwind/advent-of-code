@@ -29,6 +29,6 @@ document.addEventListener("puzzleInputLoaded", () => {
     }
   }
 
-    document.getElementById("answer").innerText = squareCount
-    console.log("Total count of squares:", squareCount);
+  document.getElementById("answer").innerText = squareCount;
+  console.log("Total count of squares:", squareCount);
 });
