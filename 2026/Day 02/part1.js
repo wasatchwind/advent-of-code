@@ -4,9 +4,9 @@ document.addEventListener("puzzleInputLoaded", () => {
 
   // Day 2 Part 1 answer: 3930
 
+  const instructions = puzzleInput.trim().split("").map(d => d);
   const basePattern = ["r", "o", "y", "g", "b", "v"];
   const len = basePattern.length;
-  const instructions = puzzleInput.trim().split("").map(d => d);
 
   let index = 0;
   let distance = 0;
@@ -17,6 +17,6 @@ document.addEventListener("puzzleInputLoaded", () => {
     index = target;
   }
 
-  document.getElementById("answer").innerText = distance
+  document.getElementById("answer").innerText = distance;
   console.log("Total distanced traveled:", distance);
 });
