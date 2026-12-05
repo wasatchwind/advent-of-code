@@ -8,20 +8,15 @@ document.addEventListener("puzzleInputLoaded", () => {
 
   // Split input by whitespace and parse each "[button]" token into an object
   const buttons = puzzleInput.trim().split(/\s+/).map(token => {
-    const clean = token.slice(1, -1); // Strip outer '[' and ']' characters
+    const clean = token.slice(1, -1);
 
-    // Match digits only (e.g., "9")
     if (/^\d+$/.test(clean)) return { type: "number", num: Number(clean) };
-    // Match '*' followed by digits (e.g., "*9")
     if (/^\*\d+$/.test(clean)) return { type: "multiply", num: Number(clean.slice(1)) };
-    // Match '/' followed by digits (e.g., "/2")
     if (/^\/\d+$/.test(clean)) return { type: "divide", num: Number(clean.slice(1)) };
-    // Match replacement pattern (e.g., "1->9")
     if (clean.includes("->")) {
       const [from, to] = clean.split("->");
       return { type: "replace", from, to };
     }
-    // Fallback for standalone keywords like "oct" or "bksp"
     return { type: clean, num: null };
   });
 
